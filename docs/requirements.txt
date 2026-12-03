@@ -1,0 +1,10 @@
+# Read the Docs build. The docs are built from the source tree (see docs/source/conf.py), so chemperium and
+# PyTorch are not needed. Versions tested on 2026-11-04 (Python 3.12, warning-free build).
+numpy>=2
+pandas
+rdkit
+sphinx==7.4.7
+sphinx-rtd-theme==3.1.0
+myst-parser==4.0.1
+sphinx-autodoc-typehints==2.3.0
+sphinx-copybutton==0.5.2

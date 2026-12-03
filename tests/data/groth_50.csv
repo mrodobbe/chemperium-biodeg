@@ -1,0 +1,51 @@
+isosmiles,OECD 301D closed-bottle biodegradability,drug_name
+Oc1ccccc1C(F)(F)F,1,2-Trifluoromethylphenol
+Cc1ccc(C(C)C(=O)O)cc1,1,2-(4-Methylphenyl)propanoic acid
+O=c1cc(O)c2ccccc2[nH]1,1,"2,4-Dihydroxyquinoline"
+O=C(O)Cc1ccccc1O,1,2-Hydroxyphenylacetic acid
+Oc1ccc2ccccc2n1,1,2-Quinolinol
+Cl.NCC(O)c1cccc(O)c1,1,3-(2-Amino-1-hydroxyethyl)phenol hydrochloride
+O=C(O)Cc1ccc(O)c(O)c1,1,"3,4-Dihydroxyphenylacetic acid"
+Nc1cccc(F)c1,0,3-Fluoroaniline
+O=C(O)Cc1ccc(-c2ccccc2)cc1,0,4-Biphenylacetic acid
+Nc1ccc(F)cc1,1,4-Fluoroaniline
+Oc1ccc(F)cc1,0,4-Fluorophenol
+O=c1cc[nH]cc1,1,4-Hydroxypyridine
+Nc1ccc(C(F)(F)F)cc1,1,4-(Trifluoromethyl)-aniline
+N=C(O)NC1N=C(O)N=C1O,0,Allantoin
+CC1(C)S[C@@H]2[C@H](NC(=O)[C@H](N)c3ccc(O)cc3)C(=O)N2[C@H]1C(=O)O,0,Amoxicillin
+N=C(N)NCCCC(N)C(=O)O,1,L-Arginine
+CC(=O)Oc1ccccc1C(=O)O,1,Aspirin
+CC(C)NCC(O)COc1ccc(CC(N)=O)cc1,0,Atenolol
+NCc1ccccc1,1,Benzylamine
+c1ccccc1,1,Benzol
+CCCC(=O)O,1,Butyric acid
+NC(=O)N1c2ccccc2C=Cc2ccccc21,0,Carbamazepine
+O=C(O)c1cn(C2CC2)c2cc(N3CCNCC3)c(F)cc2c1=O,0,Ciprofloxacin
+O=c1cccc2n1C[C@@H]1CNC[C@H]2C1,0,(-)-Cytisine
+O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl,0,Diclofenac
+O=C([O-])C=CC(=O)[O-].[Na+].[Na+],1,Disodium fumarate
+CC1OC1P(=O)([O-])[O-].[Na+].[Na+],0,Fosfomycin Disodium Salt
+O=c1c(-c2ccc(O)cc2)coc2cc(O)cc(O)c12,1,Genistein
+C/C=C1\[C@H]2C=C(C)C[C@]1(N)c1ccc(=O)[nH]c1C2,0,Huperzine A
+NC(=O)NO,0,Hydroxyurea
+CC(C)Cc1ccc(C(C)C(=O)O)cc1,0,Ibuprofen
+Nc1ccn([C@@H]2CS[C@H](CO)O2)c(=O)n1,0,Lamivudine
+CCC(C(N)=O)N1CCCC1=O,0,Levetiracetam
+CC(C)[C@@H]1CC[C@@H](C)C[C@H]1O,0,Menthol
+Cc1c(N(C)CS(=O)(=O)O)c(=O)n(-c2ccccc2)n1C,0,Metamizole
+CC(=O)OC(C)C[N+](C)(C)C.[Cl-],0,Methacholine chloride
+C=C(C)C(=O)OCC[N+](C)(C)C.COS(=O)(=O)[O-],1,Methacryloylcholine methyl sulfate
+CN1CCCC1c1cccnc1,1,S-Nicotine
+COc1ccc(Cc2nccc3cc(OC)c(OC)cc23)cc1OC.Cl,0,Papaverine hydrochloride
+CC(=O)Nc1ccc(O)cc1,0,Paracetamol
+Cc1cn([C@H]2C=C[C@@H](CO)O2)c(=O)[nH]c1=O,1,Sanilvudine
+C[N+]1(C)[C@H]2CC(OC(=O)C(CO)c3ccccc3)C[C@H]1[C@H]1O[C@H]12.[Br-],0,(-)-Scopolamine methyl bromide
+CCCCCCCCCCCCOS(=O)(=O)[O-].[Na+],1,Sodium lauryl sulfate
+C/C=C/C=C/C(=O)O,1,Sorbic acid
+Cc1cc(NS(=O)(=O)c2ccc(N)cc2)no1,0,Sulfamethoxazole
+O=C1N=C(O)CCC1N1C(=O)c2ccccc2C1=O,0,Thalidomide
+Cc1ccccc1C(=O)O,1,o-Tolylic acid
+O=c1cccccc1O,1,Tropolone
+CCCCC(=O)O,1,Valeric acid
+Cc1cn([C@H]2C[C@H](N=[N+]=[N-])[C@@H](CO)O2)c(=O)[nH]c1=O,0,Zidovudine

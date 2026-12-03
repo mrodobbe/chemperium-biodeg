@@ -1,0 +1,7 @@
+isosmiles,bonds_after_AddHs,family
+Cc1ccc(C[Si](C)(OO[Si](C)(Cc2ccc(C)cc2)O[Si](C)(Cc2ccc(C)cc2)O[Si](C)(Cc2ccc(C)cc2)O[Si](C)(Cc2ccc(C)cc2)O[Si](C)(Cc2ccc(C)cc2)O[Si](C)(Cc2ccc(C)cc2)O[Si](C)(Cc2ccc(C)cc2)O[Si](C)(Cc2ccc(C)cc2)O[Si](C)(C)C)O[Si](C)(Cc2ccc(C)cc2)O[Si](C)(Cc2ccc(C)cc2)O[Si](C)(C)C)cc1,291,"polysiloxane, p-tolyl"
+COc1ccc(C[Si](C)(OO[Si](C)(Cc2ccc(OC)cc2)O[Si](C)(Cc2ccc(OC)cc2)O[Si](C)(Cc2ccc(OC)cc2)O[Si](C)(Cc2ccc(OC)cc2)O[Si](C)(Cc2ccc(OC)cc2)O[Si](C)(Cc2ccc(OC)cc2)O[Si](C)(Cc2ccc(OC)cc2)O[Si](C)(Cc2ccc(OC)cc2)O[Si](C)(C)C)O[Si](C)(Cc2ccc(OC)cc2)O[Si](C)(Cc2ccc(OC)cc2)O[Si](C)(Cc2ccc(OC)cc2)O[Si](C)(Cc2ccc(OC)cc2)O[Si](C)(Cc2ccc(OC)cc2)O[Si](C)(C)C)cc1,377,"polysiloxane, 4-methoxybenzyl"
+CC(O)COC(C)COC(C)COC(C)COC(C)COCCOCCOCCOCCOCCOCCC[Si](C)(O[Si](C)(C)C)O[Si](C)(C)C,128,polyether-siloxane
+CCCCC/C=C\C/C=C\CCCCCCCC(=O)O[C@H](COC(=O)CCCCCCCCCCCCCCC)COP(=O)([O-])OCC[N+](C)(C)C,131,phosphatidylcholine
+O=C(C[n+]1ccccc1)N[C@@H](Cc1ccccc1)C(=O)N[C@@H](Cc1ccccc1)C(=O)OCCCCOC(=O)[C@H](Cc1ccccc1)NC(=O)[C@H](Cc1ccccc1)NC(=O)C[n+]1ccccc1,131,bis-pyridinium phenylalanine ester
+C[N+](C)(CCO)CC(=O)N[C@@H](Cc1ccccc1)C(=O)OCCCCCCCCCCCCOC(=O)[C@H](Cc1ccccc1)NC(=O)C[N+](C)(C)CCO,123,bis-choline phenylalanine ester

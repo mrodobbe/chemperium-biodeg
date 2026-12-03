@@ -1,0 +1,69 @@
+{
+ "release": "2026-11",
+ "archive": {
+  "url": "https://zenodo.org/records/24740692/files/chemperium-biodeg-models-2026-11.zip?download=1",
+  "sha256": "13549c2ab81235d461664dd694a2fff4f893ba612b42cb902cd2a78fb9cb6dad",
+  "doi": "10.5281/zenodo.24740692"
+ },
+ "classifier": {
+  "folder": "paper_model_2026-11-02",
+  "files": {
+   "ensemble/model_0.json": "6905ad5f4d98d0e1b3d3a4836e8653c4b9b31b864cb39a01206ab2e5bcd6c8e5",
+   "ensemble/model_0.safetensors": "3bc2278890693cd97d2658ae77814cfd67f10f60ed403ad455e6a6c049bcc4b5",
+   "ensemble/model_1.json": "6905ad5f4d98d0e1b3d3a4836e8653c4b9b31b864cb39a01206ab2e5bcd6c8e5",
+   "ensemble/model_1.safetensors": "4f24b70b27d6869eba841382ade7b57e588bc76568307d38f6b6e0bf4a96a8d0",
+   "ensemble/model_2.json": "6905ad5f4d98d0e1b3d3a4836e8653c4b9b31b864cb39a01206ab2e5bcd6c8e5",
+   "ensemble/model_2.safetensors": "3b035ff960e8885b2c672d008c5a8aa39ead279a20dddcaf97fe2698291a2a6b",
+   "ensemble/model_3.json": "6905ad5f4d98d0e1b3d3a4836e8653c4b9b31b864cb39a01206ab2e5bcd6c8e5",
+   "ensemble/model_3.safetensors": "976fefb706854f815c68ccb23d99e174f759f1cf11518cf09693e63c34ed30c4",
+   "ensemble/model_4.json": "6905ad5f4d98d0e1b3d3a4836e8653c4b9b31b864cb39a01206ab2e5bcd6c8e5",
+   "ensemble/model_4.safetensors": "b1204bf28e0c65001fbf9a494ccd3eaf56b32532dc5328ea4835c3d5ebf7549f",
+   "ensemble/model_5.json": "6905ad5f4d98d0e1b3d3a4836e8653c4b9b31b864cb39a01206ab2e5bcd6c8e5",
+   "ensemble/model_5.safetensors": "154a34065b586c20cd5726774c023de738ecb83f1b5a9db9f9275e218c673229",
+   "ensemble/model_6.json": "6905ad5f4d98d0e1b3d3a4836e8653c4b9b31b864cb39a01206ab2e5bcd6c8e5",
+   "ensemble/model_6.safetensors": "74cf221b30b422fa12984ef9ed6758a3a7b1296fa25d7a06d63890a17bf42132",
+   "ensemble/model_7.json": "6905ad5f4d98d0e1b3d3a4836e8653c4b9b31b864cb39a01206ab2e5bcd6c8e5",
+   "ensemble/model_7.safetensors": "24735c729db0bffbeabd6b5d6e3630911bf4d036e6bc0423d4ceef1ab592859a",
+   "ensemble/model_8.json": "6905ad5f4d98d0e1b3d3a4836e8653c4b9b31b864cb39a01206ab2e5bcd6c8e5",
+   "ensemble/model_8.safetensors": "ba26006971918164b00e1347e0ab8954cc31a4b69e729f17a9140b9dbe6b606c",
+   "ensemble/model_9.json": "6905ad5f4d98d0e1b3d3a4836e8653c4b9b31b864cb39a01206ab2e5bcd6c8e5",
+   "ensemble/model_9.safetensors": "3ee98d9cb9ec34f288da94be135aa5464aec11780ee6a8a195c447a28f0c8093",
+   "ensemble/model_config.json": "c3b2ba73fd7769b9c7d5e7678a04e62790a184e2fa1ad5c15ecadaab57550625",
+   "ensemble/scaler.json": "070df688fc7ca639df1a569c6fb1ff7ea499a8d22fa62c64a2d0a5f42e7d90dc",
+   "calibrator.json": "f6f8c2861f3c51961f0048244df3a6e9bd93bf89b598be6560f549013a4e9744",
+   "oof_threshold.json": "243b6bba716b62e0ccbafd32c2cbbfe2688bfa1e020fcce1f1cbc6380836cd83",
+   "distill_set_smiles.txt": "01cbde99ec7b50be58f33cfaed19764140a7ed5e784405874f7240ed87d611e0"
+  },
+  "optional": [
+   "distill_set_smiles.txt"
+  ]
+ },
+ "regressor": {
+  "folder": "regressor_2026-11-03",
+  "files": {
+   "ensemble/model_0.json": "6905ad5f4d98d0e1b3d3a4836e8653c4b9b31b864cb39a01206ab2e5bcd6c8e5",
+   "ensemble/model_0.safetensors": "3f95aff1927738253f65acc1097646d223fc58dd14ea7823f291f4ddb0fb772b",
+   "ensemble/model_1.json": "6905ad5f4d98d0e1b3d3a4836e8653c4b9b31b864cb39a01206ab2e5bcd6c8e5",
+   "ensemble/model_1.safetensors": "bee556eacca5b333d3607338d0d96767e2dc08e923373f0f4d6fbaad6cbdfa37",
+   "ensemble/model_2.json": "6905ad5f4d98d0e1b3d3a4836e8653c4b9b31b864cb39a01206ab2e5bcd6c8e5",
+   "ensemble/model_2.safetensors": "258d0e673156fd0e8217f39b71dde2b1bad78aca2797a9f33dec62b6f94fc8af",
+   "ensemble/model_3.json": "6905ad5f4d98d0e1b3d3a4836e8653c4b9b31b864cb39a01206ab2e5bcd6c8e5",
+   "ensemble/model_3.safetensors": "c43675c0324390f02df8ad84a732ca77b6530d3c890ac5e30d6d947262204548",
+   "ensemble/model_4.json": "6905ad5f4d98d0e1b3d3a4836e8653c4b9b31b864cb39a01206ab2e5bcd6c8e5",
+   "ensemble/model_4.safetensors": "5e91653bda3672f50dd67982070ad00a57c3bd787d40f86a31abf65da500a4ac",
+   "ensemble/model_5.json": "6905ad5f4d98d0e1b3d3a4836e8653c4b9b31b864cb39a01206ab2e5bcd6c8e5",
+   "ensemble/model_5.safetensors": "cbb02a198c4b86b5c56123be6737085d711dae8286a5173a27bf8f525623a330",
+   "ensemble/model_6.json": "6905ad5f4d98d0e1b3d3a4836e8653c4b9b31b864cb39a01206ab2e5bcd6c8e5",
+   "ensemble/model_6.safetensors": "85b94833b87a6f21ac373c7ac2b3c7a08037574ebec9284b69c45dc85df4f038",
+   "ensemble/model_7.json": "6905ad5f4d98d0e1b3d3a4836e8653c4b9b31b864cb39a01206ab2e5bcd6c8e5",
+   "ensemble/model_7.safetensors": "afb12d9e1b0ba95854467cfdd80330236657dc567567350cbd3ffcff42d3d89e",
+   "ensemble/model_8.json": "6905ad5f4d98d0e1b3d3a4836e8653c4b9b31b864cb39a01206ab2e5bcd6c8e5",
+   "ensemble/model_8.safetensors": "5660b225e9d8195a934274774cc2eb612bb9152cdad200f705a37895d28088d8",
+   "ensemble/model_9.json": "6905ad5f4d98d0e1b3d3a4836e8653c4b9b31b864cb39a01206ab2e5bcd6c8e5",
+   "ensemble/model_9.safetensors": "cc3080c1c0ec18106d3b3a8802acfd9685e17fd611c30d84c82e12fa98c7172d",
+   "ensemble/model_config.json": "bda18c91b3312438fdc1d28bcef54716771630b4953a2ea0053a96a543de4189",
+   "ensemble/scaler.json": "070df688fc7ca639df1a569c6fb1ff7ea499a8d22fa62c64a2d0a5f42e7d90dc"
+  },
+  "optional": []
+ }
+}

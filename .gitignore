@@ -1,0 +1,9 @@
+# model weights are published on Zenodo, never committed
+models/
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+docs/_build/

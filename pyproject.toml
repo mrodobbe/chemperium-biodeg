@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "chemperium-biodeg"
+dynamic = ["version"]
+description = "OECD 301D closed-bottle ready-biodegradability predictions from SMILES, built on chemperium"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Maarten R. Dobbelaere", email = "mrodobbe.dobbelaere@ugent.be"},
+]
+dependencies = [
+    "chemperium>=1.0.6",
+    "numpy>=2",
+    "pandas",
+    "rdkit",
+]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Chemistry",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+doc = [
+    "sphinx>=7.0.0,<8.0.0",
+    "sphinx-rtd-theme>=2.0.0",
+    "myst-parser>=2.0.0",
+    "sphinx-autodoc-typehints>=1.25.0",
+    "sphinx-copybutton>=0.5.0",
+]
+
+[project.urls]
+source = "https://github.com/mrodobbe/chemperium-biodeg"
+documentation = "https://chemperium-biodeg.readthedocs.io"
+
+[project.scripts]
+chemperium-biodeg = "chemperium_biodeg.cli:main"
+
+[tool.hatch.version]
+path = "src/chemperium_biodeg/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/chemperium_biodeg"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "docs", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["models: needs the production model files (set CHEMPERIUM_BIODEG_MODELS)"]
