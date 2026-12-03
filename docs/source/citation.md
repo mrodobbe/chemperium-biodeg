@@ -1,6 +1,6 @@
 # Citation and licence
 
-The paper describing the models is in preparation. The citation will be added here on publication.
+A preprint describing the models will be linked here once it is online.
 
 The model files and the LLM descriptions are archived on Zenodo:
 <https://doi.org/10.5281/zenodo.24740692>

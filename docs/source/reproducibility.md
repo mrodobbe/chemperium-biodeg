@@ -23,10 +23,11 @@ Without the model files, the tests that need them are skipped and the others sti
 
 ## chemperium version
 
-The paper's results were produced with chemperium 1.0.5. Of the changes in chemperium 1.0.6, only one touches these
-models: older configuration files record a linear output for binary models, and 1.0.6 loads them with the sigmoid
-they were trained with. chemperium-biodeg requires 1.0.6 and refuses to score if a classifier is loaded with any
-output other than a sigmoid. The predictions are identical to those in the paper.
+The paper's results were produced with chemperium 1.0.5. Of the changes since then, only one touches these
+models: older configuration files record a linear output for binary models, and chemperium 1.0.6 and newer load
+them with the sigmoid they were trained with. chemperium-biodeg requires 1.0.6 or newer and refuses to score if a
+classifier is loaded with any output other than a sigmoid. The predictions are identical to those in the paper;
+the tests confirm this for chemperium 1.0.8.
 
 ## Data shipped with the package
 

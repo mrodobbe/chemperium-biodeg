@@ -4,7 +4,7 @@
 # chemperium-biodeg
 
 Predict OECD 301D (closed-bottle) ready biodegradability from a SMILES string, with the two production models of
-Dobbelaere et al. (*Environ. Sci. Technol.*, in preparation). Prediction needs no LLM and no internet access: both
+Dobbelaere et al. (in preparation). Prediction needs no LLM and no internet access: both
 models are 10-member [chemperium](https://github.com/mrodobbe/chemperium) graph-neural-network ensembles that read
 the 2D molecular graph only.
 
@@ -13,15 +13,14 @@ the 2D molecular graph only.
 
 ## Install
 
-chemperium-biodeg needs Python 3.10 or newer. Install chemperium first, then this package, both from GitHub:
+chemperium-biodeg needs Python 3.10 or newer. Install it from GitHub:
 
 ```bash
-pip install git+https://github.com/mrodobbe/chemperium.git
 pip install git+https://github.com/mrodobbe/chemperium-biodeg.git
 ```
 
-The order matters. chemperium-biodeg requires chemperium 1.0.6 or newer, which is not on PyPI, so pip cannot find
-it by itself. For a much smaller CPU-only PyTorch, install that before both:
+This also installs [chemperium](https://pypi.org/project/chemperium/) (1.0.6 or newer) from PyPI. For a much
+smaller CPU-only PyTorch, install that first:
 
 ```bash
 pip install torch --index-url https://download.pytorch.org/whl/cpu
@@ -130,9 +129,9 @@ CHEMPERIUM_BIODEG_MODELS=/path/to/models pytest
 
 Without the model files, the tests that need them are skipped and the others still run.
 
-The paper's results were produced with chemperium 1.0.5. Of the changes in chemperium 1.0.6, only one touches
-these models: saved binary models are now loaded with the sigmoid output they were trained with. The predictions
-are identical, which the test above confirms.
+The paper's results were produced with chemperium 1.0.5. Of the changes since then, only one touches these
+models: from chemperium 1.0.6 on, saved binary models are loaded with the sigmoid output they were trained with.
+The predictions are identical, which the test above confirms for chemperium 1.0.8.
 
 ## Repository layout
 
@@ -147,8 +146,8 @@ are identical, which the test above confirms.
 
 Code: MIT ([LICENSE](LICENSE)). Model weights: CC BY 4.0.
 
-The paper describing the models is in preparation. Its citation will be added here on publication. The model files
-and the LLM descriptions are archived on Zenodo: https://doi.org/10.5281/zenodo.24740692
+A preprint describing the models will be linked here once it is online. The model files and the LLM descriptions
+are archived on Zenodo: https://doi.org/10.5281/zenodo.24740692
 chemperium-biodeg is built on chemperium:
 
 Dobbelaere, M.R., Lengyel, I., Stevens, C.V. et al. Geometric deep learning for molecular property predictions with

@@ -1,7 +1,7 @@
 # chemperium-biodeg
 
 Predict OECD 301D (closed-bottle) ready biodegradability from a SMILES string, with the two production models of
-Dobbelaere et al. (*Environ. Sci. Technol.*, in preparation).
+Dobbelaere et al. (in preparation).
 
 - **Classifier:** the probability that a molecule passes the 60% ready-biodegradability threshold.
 - **Degradation regressor:** the predicted fraction degraded after 28 days (0–1).

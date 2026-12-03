@@ -1,15 +1,13 @@
 # Installation
 
-chemperium-biodeg needs Python 3.10 or newer. Install chemperium first, then this package, both from GitHub:
+chemperium-biodeg needs Python 3.10 or newer. Install it from GitHub:
 
 ```bash
-pip install git+https://github.com/mrodobbe/chemperium.git
 pip install git+https://github.com/mrodobbe/chemperium-biodeg.git
 ```
 
-The order matters. chemperium-biodeg requires chemperium 1.0.6 or newer, which is not on PyPI, so pip cannot find
-it by itself. PyTorch, RDKit, NumPy 2 and pandas are installed with chemperium. For a much smaller CPU-only
-PyTorch, install that before both:
+This also installs [chemperium](https://pypi.org/project/chemperium/) (1.0.6 or newer) from PyPI, and with it
+PyTorch, RDKit, NumPy 2 and pandas. For a much smaller CPU-only PyTorch, install that first:
 
 ```bash
 pip install torch --index-url https://download.pytorch.org/whl/cpu
