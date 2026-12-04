@@ -18,6 +18,7 @@
 | `scale`, `scale_label` | five-step scale, A–E |
 | `in_training_set` | the canonical SMILES is one of the 595 training molecules |
 | `in_distillation_set` | the canonical SMILES is in the distillation set (about 115,000 molecules); empty if that file is absent |
+| `warnings` | plain-English flags for caveats affecting that row (invalid/CAS input, salt/mixture, training-set membership, or failed reliability-gate conditions) |
 
 Rows whose status is not `ok` keep their SMILES and status, and the prediction columns are empty.
 

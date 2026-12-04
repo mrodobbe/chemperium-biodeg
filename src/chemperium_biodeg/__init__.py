@@ -7,11 +7,12 @@
 __version__ = "0.1.0"
 
 from .models import ModelFilesError, fetch, verify  # noqa: E402
-from .scoring import SCALE_LABELS, BiodegPredictor, Gate, Scale, assign_scale, calibrate, score  # noqa: E402
+from .scoring import SCALE_LABELS, BiodegPredictor, Gate, Scale, assign_scale, calibrate, safe_view, score  # noqa: E402
 
 __all__ = [
     "__version__",
     "score",
+    "safe_view",
     "BiodegPredictor",
     "Gate",
     "Scale",

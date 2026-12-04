@@ -13,6 +13,20 @@ The help texts below are generated from the installed version.
 :args: score --help
 ```
 
+## ui
+
+```{cli-help} chemperium_biodeg.cli:main
+:prog: chemperium-biodeg
+:args: ui --help
+```
+
+## doctor
+
+```{cli-help} chemperium_biodeg.cli:main
+:prog: chemperium-biodeg
+:args: doctor --help
+```
+
 ## verify
 
 ```{cli-help} chemperium_biodeg.cli:main

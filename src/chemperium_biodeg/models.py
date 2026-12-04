@@ -17,7 +17,6 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-import shutil
 import sys
 import tempfile
 import urllib.error
@@ -125,6 +124,68 @@ def verify(model_dir: Optional[PathLike] = None) -> Dict[str, bool]:
     return present
 
 
+def _download_with_progress(url: str, dest_path: Path) -> None:
+    """Download ``url`` to ``dest_path`` with lightweight progress output on stderr."""
+    with urllib.request.urlopen(url, timeout=60) as r, open(dest_path, "wb") as f:
+        total_hdr = r.headers.get("Content-Length") if r.headers else None
+        total = int(total_hdr) if total_hdr and total_hdr.isdigit() else 0
+        downloaded = 0
+        is_tty = sys.stderr.isatty()
+        last_pct = -1
+        while True:
+            chunk = r.read(1 << 18)  # 256 KB
+            if not chunk:
+                break
+            f.write(chunk)
+            downloaded += len(chunk)
+            if total > 0:
+                pct = int(downloaded * 100 / total)
+                if is_tty and pct != last_pct:
+                    print(
+                        f"\rchemperium-biodeg: downloading {downloaded / 1e6:.1f} / {total / 1e6:.1f} MB ({pct}%)",
+                        end="",
+                        file=sys.stderr,
+                        flush=True,
+                    )
+                    last_pct = pct
+        if is_tty and last_pct >= 0:
+            print(file=sys.stderr)
+
+
+def build_distill_cache(model_dir: Optional[PathLike] = None) -> Optional[Path]:
+    """Pre-build the RDKit-versioned canonical SMILES index for ``distill_set_smiles.txt``.
+
+    Returns the cache file path, or ``None`` if ``distill_set_smiles.txt`` is absent.
+    """
+    reg = registry()
+    root = resolve_model_dir(model_dir)
+    clf = reg["classifier"]
+    distill_path = root / clf["folder"] / "distill_set_smiles.txt"
+    if not distill_path.exists():
+        return None
+    from rdkit import rdBase
+
+    from . import chem
+
+    sha = clf["files"].get("distill_set_smiles.txt", "")
+    cache = cache_dir() / f"distill_canonical_{sha[:16]}_rdkit{rdBase.rdkitVersion}.txt"
+    if cache.exists():
+        return cache
+    print(
+        "chemperium-biodeg: indexing the distillation set (once per RDKit version, ~1 min)...",
+        file=sys.stderr,
+        flush=True,
+    )
+    with open(distill_path, encoding="utf-8") as f:
+        canonical_smiles = chem.canonical_set(line.strip() for line in f if line.strip())
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    tmp = cache.with_suffix(".tmp")
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.writelines(f"{c}\n" for c in sorted(canonical_smiles))
+    tmp.replace(cache)
+    return cache
+
+
 def fetch(dest: Optional[PathLike] = None, url: Optional[str] = None, force: bool = False) -> Path:
     """Download and unpack the published model archive into ``dest`` (default: the cache dir)."""
     reg = registry()
@@ -138,7 +199,12 @@ def fetch(dest: Optional[PathLike] = None, url: Optional[str] = None, force: boo
     dest = Path(dest).expanduser() if dest else cache_dir()
     if not force:
         try:
-            verify(dest)
+            present = verify(dest)
+            if present.get(f"{reg['classifier']['folder']}/distill_set_smiles.txt"):
+                try:
+                    build_distill_cache(dest)
+                except OSError:
+                    pass
             return dest
         except ModelFilesError:
             pass
@@ -146,8 +212,7 @@ def fetch(dest: Optional[PathLike] = None, url: Optional[str] = None, force: boo
     with tempfile.TemporaryDirectory() as tmp:
         zpath = Path(tmp) / "models.zip"
         try:
-            with urllib.request.urlopen(url, timeout=60) as r, open(zpath, "wb") as f:
-                shutil.copyfileobj(r, f)
+            _download_with_progress(url, zpath)
         except (urllib.error.URLError, OSError) as e:
             raise ModelFilesError(
                 f"Could not download the model files from {url}: {e}. Check the internet connection, or point "
@@ -161,5 +226,10 @@ def fetch(dest: Optional[PathLike] = None, url: Optional[str] = None, force: boo
                 if not str(target).startswith(str(dest.resolve())):
                     raise ModelFilesError(f"Unsafe path in archive: {member}")
             z.extractall(dest)
-    verify(dest)
+    present = verify(dest)
+    if present.get(f"{reg['classifier']['folder']}/distill_set_smiles.txt"):
+        try:
+            build_distill_cache(dest)
+        except OSError:
+            pass
     return dest

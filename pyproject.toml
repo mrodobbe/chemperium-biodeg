@@ -25,6 +25,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
+excel = ["openpyxl"]
 test = ["pytest"]
 doc = [
     "sphinx>=7.0.0,<8.0.0",

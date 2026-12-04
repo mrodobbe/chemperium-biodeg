@@ -7,6 +7,8 @@
 
 .. autofunction:: score
 
+.. autofunction:: safe_view
+
 .. autoclass:: BiodegPredictor
    :members: score, predict_raw
 

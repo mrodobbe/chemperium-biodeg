@@ -12,5 +12,7 @@
   {class}`~chemperium_biodeg.Gate` for your use.
 - **Large molecules are not scored.** Molecules with 120 or more bonds after hydrogens are added get the status
   `skipped_bond_limit`.
+- **Salts and mixtures.** The models were trained on single-fragment molecules. Multi-fragment SMILES (containing `.`)
+  are flagged in `warnings`; pass `--desalt` (CLI) or `desalt=True` (Python) to keep only the largest fragment.
 - **Training-set molecules** (`in_training_set`) get predictions from models that have seen them, so they are not
   independent estimates.

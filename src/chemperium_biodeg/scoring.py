@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import logging
+import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable, Optional, Sequence, Union
+from typing import Iterable, List, Optional, Sequence, Union
 
 import numpy as np
 import pandas as pd
@@ -145,6 +148,11 @@ class BiodegPredictor:
             with open(cache, encoding="utf-8") as f:
                 self._distill = {line.rstrip("\n") for line in f}
             return self._distill
+        print(
+            "chemperium-biodeg: indexing the distillation set (once per RDKit version, ~1 min)...",
+            file=sys.stderr,
+            flush=True,
+        )
         with open(self._distill_path, encoding="utf-8") as f:
             self._distill = chem.canonical_set(line.strip() for line in f if line.strip())
         try:
@@ -163,10 +171,19 @@ class BiodegPredictor:
         Indexed by the input SMILES string. Molecules the models drop are absent.
         """
         frames = []
-        for i in range(0, len(smiles), self.chunk_size):
+        total = len(smiles)
+        n_chunks = (total + self.chunk_size - 1) // self.chunk_size if total else 0
+        for idx, i in enumerate(range(0, total, self.chunk_size), start=1):
             chunk = list(smiles[i:i + self.chunk_size])
-            c = self._clf.predict(chunk)["dataframe"]
-            r = self._reg.predict(chunk)["dataframe"]
+            if n_chunks > 1:
+                print(
+                    f"chemperium-biodeg: scoring batch {idx}/{n_chunks} ({i + len(chunk)}/{total} unique molecules)...",
+                    file=sys.stderr,
+                    flush=True,
+                )
+            with contextlib.redirect_stdout(io.StringIO()):
+                c = self._clf.predict(chunk)["dataframe"]
+                r = self._reg.predict(chunk)["dataframe"]
             c = c.set_index("smiles")
             r = r.set_index("smiles")
             pc = [col for col in c.columns if col.endswith("_prediction")][0]
@@ -181,16 +198,75 @@ class BiodegPredictor:
             return pd.DataFrame(columns=["p_raw", "sigma", "deg_mean", "deg_sigma"])
         return pd.concat(frames)
 
-    def score(self, smiles: Union[str, Iterable[str]]) -> pd.DataFrame:
-        """Score SMILES. One output row per input, in input order; see the README for the columns."""
+    def _row_warnings(
+        self,
+        raw_smiles: object,
+        status: str,
+        *,
+        multi_fragment: bool,
+        desalted: bool,
+        in_training: bool,
+        s_nn: float,
+        sigma: float,
+        margin: float,
+    ) -> str:
+        notes: List[str] = []
+        if status == chem.INVALID:
+            notes.append(chem.diagnose_invalid(raw_smiles))
+        elif status == chem.SKIPPED:
+            notes.append(f"skipped: >= {chem.BOND_LIMIT} bonds after adding hydrogens (too large for graph model)")
+        elif status == chem.FAILED:
+            notes.append("featurization failed (model returned no prediction)")
+        else:
+            if in_training:
+                notes.append("in training set (not an independent prediction)")
+            if desalted:
+                notes.append("counterion/fragment removed (--desalt); scored largest fragment")
+            elif multi_fragment:
+                notes.append("multi-fragment SMILES (salt/mixture); model was trained on single-fragment molecules")
+            g = self.gate
+            if not np.isnan(s_nn) and s_nn < g.min_snn:
+                notes.append(f"low similarity to training set (s_nn={s_nn:.2f} < {g.min_snn:.2f})")
+            if not np.isnan(sigma) and sigma > g.max_sigma:
+                notes.append(f"high ensemble disagreement (sigma={sigma:.2f} > {g.max_sigma:.2f})")
+            if not np.isnan(margin) and margin < g.min_margin:
+                notes.append(f"near decision boundary (margin={margin:.2f} < {g.min_margin:.2f})")
+        return "; ".join(notes)
+
+    def score(self, smiles: Union[str, Iterable[str]], *, desalt: bool = False) -> pd.DataFrame:
+        """Score SMILES. One output row per input, in input order; see the README for the columns.
+
+        Args:
+            smiles: A SMILES string or iterable of SMILES strings.
+            desalt: When True, keep only the largest fragment of multi-fragment SMILES (salts/mixtures)
+                before scoring. The original string is preserved in the ``smiles`` column and a note is
+                added to ``warnings``.
+        """
         if isinstance(smiles, str):
             smiles = [smiles]
-        smiles = list(smiles)
+        raw_inputs = list(smiles)
 
-        unique = list(dict.fromkeys(smiles))
-        mols, status, size = {}, {}, {}
+        scored_inputs: List[object] = []
+        desalted_flags: List[bool] = []
+        for s in raw_inputs:
+            if isinstance(s, str):
+                cleaned = s.strip()
+                if desalt:
+                    frag, stripped = chem.largest_fragment(cleaned)
+                    scored_inputs.append(frag)
+                    desalted_flags.append(stripped)
+                else:
+                    scored_inputs.append(cleaned)
+                    desalted_flags.append(False)
+            else:
+                scored_inputs.append(s)
+                desalted_flags.append(False)
+
+        unique = list(dict.fromkeys(scored_inputs))
+        mols, status, size, multi = {}, {}, {}, {}
         for s in unique:
             mols[s], status[s], size[s] = chem.parse(s)
+            multi[s] = chem.is_multi_fragment(mols[s]) if mols[s] is not None else False
         # size-sorted batches need less padding in the graph models (about 2x faster; outputs equal to float32 noise)
         ok = sorted((s for s in unique if status[s] == chem.OK), key=lambda s: size[s])
         raw = self.predict_raw(ok) if ok else self.predict_raw([])
@@ -198,11 +274,11 @@ class BiodegPredictor:
             if s not in raw.index:
                 status[s] = chem.FAILED
 
-        out = pd.DataFrame({"smiles": smiles})
-        out["status"] = [status[s] for s in smiles]
-        out["canonical_smiles"] = [chem.canonical(mols[s]) if mols[s] is not None else None for s in smiles]
+        out = pd.DataFrame({"smiles": raw_inputs})
+        out["status"] = [status[s] for s in scored_inputs]
+        out["canonical_smiles"] = [chem.canonical(mols[s]) if mols[s] is not None else None for s in scored_inputs]
         scored = out["status"] == chem.OK
-        idx = out.loc[scored, "smiles"]
+        idx = pd.Series(scored_inputs).loc[scored.to_numpy()]
 
         nan = np.full(len(out), np.nan)
         for col in ("p_raw", "sigma", "deg_mean", "deg_sigma"):
@@ -237,18 +313,62 @@ class BiodegPredictor:
             out["in_distillation_set"] = pd.array(
                 [c in distill if c is not None else pd.NA for c in can], dtype="boolean")
 
+        out["warnings"] = [
+            self._row_warnings(
+                raw_inputs[i],
+                out.at[i, "status"],
+                multi_fragment=multi[scored_inputs[i]],
+                desalted=desalted_flags[i],
+                in_training=bool(out.at[i, "in_training_set"]) if pd.notna(out.at[i, "in_training_set"]) else False,
+                s_nn=float(out.at[i, "s_nn"]),
+                sigma=float(out.at[i, "sigma"]),
+                margin=float(out.at[i, "margin"]),
+            )
+            for i in range(len(out))
+        ]
+
         cols = ["smiles", "canonical_smiles", "status", "p_raw", "sigma", "rb", "p_cal", "s_nn", "margin",
                 "reliable", "deg", "deg_sigma", "deg_show", "scale", "scale_label", "in_training_set",
-                "in_distillation_set"]
+                "in_distillation_set", "warnings"]
         return out[cols]
 
 
+SAFE_COLUMNS = ["smiles", "scale", "scale_label", "rb", "deg", "reliable", "warnings", "status"]
+
+
+def safe_view(df: pd.DataFrame) -> pd.DataFrame:
+    """Return a mistake-proof summary view of ``score()`` output.
+
+    Keeps the decision-ready columns and masks ``deg`` to ``NaN`` wherever ``deg_show`` is not ``True``
+    (scale A and B molecules, where the regressor is not informative).
+    """
+    out = df.copy()
+    if "deg" in out.columns and "deg_show" in out.columns:
+        mask = out["deg_show"].eq(True).to_numpy()
+        out["deg"] = out["deg"].where(mask, np.nan)
+    cols = [c for c in SAFE_COLUMNS if c in out.columns]
+    return out[cols]
+
+
 _default: Optional[BiodegPredictor] = None
+_default_explicit: bool = False
 
 
-def score(smiles: Union[str, Iterable[str]], model_dir: Optional[PathLike] = None) -> pd.DataFrame:
+def score(
+    smiles: Union[str, Iterable[str]],
+    model_dir: Optional[PathLike] = None,
+    *,
+    desalt: bool = False,
+) -> pd.DataFrame:
     """Score SMILES with a cached :class:`BiodegPredictor` (models are loaded on the first call)."""
-    global _default
-    if _default is None or (model_dir is not None and Path(model_dir).expanduser() != _default.root):
+    global _default, _default_explicit
+    if _default is None:
         _default = BiodegPredictor(model_dir)
-    return _default.score(smiles)
+        _default_explicit = model_dir is not None
+    elif model_dir is not None and Path(model_dir).expanduser().resolve() != _default.root.resolve():
+        _default = BiodegPredictor(model_dir)
+        _default_explicit = True
+    elif model_dir is None and _default_explicit:
+        _default = BiodegPredictor(None)
+        _default_explicit = False
+    return _default.score(smiles, desalt=desalt)

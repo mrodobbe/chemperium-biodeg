@@ -51,20 +51,47 @@ chemperium-biodeg verify
 
 ## Use
 
-```python
-from chemperium_biodeg import score
+### No-code browser interface (local or Google Colab)
 
-df = score(["CCO", "Clc1ccc(Cl)cc1", "CC(C)(C)c1ccc(O)cc1"])
-df[["smiles", "p_cal", "rb", "scale_label", "deg", "reliable"]]
-```
+Run a local browser interface with no extra dependencies (works offline once models are cached):
 
 ```bash
-chemperium-biodeg score molecules.csv -o predictions.csv     # SMILES column: isosmiles, smiles or SMILES
-chemperium-biodeg score --smiles CCO "Clc1ccc(Cl)cc1"
+chemperium-biodeg ui
 ```
 
-For repeated calls, create a `BiodegPredictor()` once and call `.score()`. The gate cut-offs and scale boundaries
-are configurable (`Gate`, `Scale`).
+Or open the [Google Colab notebook](https://colab.research.google.com/github/mrodobbe/chemperium-biodeg/blob/main/notebooks/chemperium_biodeg_colab.ipynb) to paste SMILES or upload an
+Excel/CSV/SDF file and download an annotated Excel spreadsheet.
+
+To verify your installation, download the weights, and run a 2-molecule sanity check:
+
+```bash
+chemperium-biodeg doctor
+```
+
+### Command line
+
+```bash
+chemperium-biodeg score molecules.xlsx -o predictions.xlsx    # supports .xlsx, .csv (comma or ;), .tsv, .sdf, .smi
+chemperium-biodeg score molecules.csv -o predictions.csv      # keeps input columns by default; --drop-columns to omit
+chemperium-biodeg score --smiles CCO "Clc1ccc(Cl)cc1"         # prints an aligned summary table in a terminal
+chemperium-biodeg score salts.csv --desalt --full -o full.csv # strip counterions & include all raw diagnostic columns
+```
+
+By default, the CLI writes a summary view (`scale`, `scale_label`, `rb`, `deg` masked to blank for scale
+A/B, `reliable`, `warnings`, `status`) and attaches a **Model Info & Caveats** sheet when writing `.xlsx` (install
+`pip install "chemperium-biodeg[excel]"` for Excel support). Pass `--full` for all 18 raw diagnostic columns.
+
+### Python
+
+```python
+from chemperium_biodeg import safe_view, score
+
+df = score(["CCO", "Clc1ccc(Cl)cc1", "CC(C)(C)c1ccc(O)cc1"])
+safe_view(df)  # decision-ready columns with deg masked for scale A/B and explicit warnings
+```
+
+For repeated calls, create a `BiodegPredictor()` once and call `.score()` (pass `desalt=True` to keep the largest
+fragment of multi-fragment salts/mixtures). The gate cut-offs and scale boundaries are configurable (`Gate`, `Scale`).
 
 ## Output columns
 
@@ -85,6 +112,7 @@ One row per input SMILES, in input order. Rows that cannot be scored are kept, w
 | `deg_show` | whether `deg` is meaningful for this molecule (scale C, D or E; see below) |
 | `scale`, `scale_label` | five-step scale, A–E (below) |
 | `in_training_set`, `in_distillation_set` | the molecule (canonical isomeric SMILES) is in the 595-molecule training set / the 115,000-molecule distillation set. `in_distillation_set` is empty when the optional file `distill_set_smiles.txt` is absent |
+| `warnings` | plain-English flags for caveats affecting that row (e.g. invalid/CAS input, salt/mixture, training-set membership, or which reliability-gate condition failed) |
 
 ### Five-step scale
 
@@ -110,6 +138,8 @@ One row per input SMILES, in input order. Rows that cannot be scored are kept, w
   for your use.
 - **Large molecules are not scored.** Molecules with 120 or more bonds after adding hydrogens (large siloxanes,
   phospholipids, some oligomers) get the status `skipped_bond_limit`.
+- **Salts and mixtures.** The models were trained on single-fragment molecules. Multi-fragment SMILES (containing `.`)
+  are flagged in `warnings`; pass `--desalt` (CLI) or `desalt=True` (Python) to score the largest fragment.
 - **Training-set molecules** (`in_training_set`) get predictions from models that have seen them, so these are not
   independent estimates.
 
