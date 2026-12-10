@@ -13,13 +13,13 @@ the 2D molecular graph only.
 
 ## Install
 
-chemperium-biodeg needs Python 3.10 or newer. Install it from GitHub:
+chemperium-biodeg needs Python 3.10 or newer. Install it from [PyPI](https://pypi.org/project/chemperium-biodeg/):
 
 ```bash
-pip install git+https://github.com/mrodobbe/chemperium-biodeg.git
+pip install chemperium-biodeg
 ```
 
-This also installs [chemperium](https://pypi.org/project/chemperium/) (1.0.6 or newer) from PyPI. For a much
+This also installs [chemperium](https://pypi.org/project/chemperium/) (1.0.6 or newer). For a much
 smaller CPU-only PyTorch, install that first:
 
 ```bash
