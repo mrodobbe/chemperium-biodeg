@@ -1,4 +1,4 @@
-"""Command line: ``chemperium-biodeg score | ui | doctor | verify | fetch``."""
+"""Command line: ``chemperium-biodeg score | ui | doctor | verify | fetch | skill``."""
 
 from __future__ import annotations
 
@@ -138,6 +138,15 @@ def _fetch(args: argparse.Namespace) -> int:
     return 0
 
 
+def _skill(args: argparse.Namespace) -> int:
+    from .skill import install
+
+    for path in install(args.agent, project=Path.cwd() if args.project else None):
+        print(f"skill written to {path}")
+    print("Start a new agent session to pick it up.")
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(
         prog="chemperium-biodeg",
@@ -182,6 +191,13 @@ def main(argv=None) -> int:
     f.add_argument("--url", help="override the archive URL")
     f.add_argument("--force", action="store_true", help="re-download even if verified files already exist")
     f.set_defaults(func=_fetch)
+
+    k = sub.add_parser("skill", help="install the agent skill for Claude Code, Codex and Antigravity")
+    k.add_argument("--agent", nargs="+", choices=["claude", "codex", "antigravity"],
+                   help="agents to install the skill for (default: all three)")
+    k.add_argument("--project", action="store_true",
+                   help="install into the current folder, for this project only (default: your home folder)")
+    k.set_defaults(func=_skill)
 
     args = p.parse_args(argv)
     try:

@@ -58,3 +58,21 @@ On a laptop CPU, loading takes about 10 s and scoring about 0.15 s per molecule.
 
 The output has one row per input SMILES, in input order, including duplicates and SMILES that cannot be scored.
 Each unique molecule is predicted once. See {doc}`output` for the columns.
+
+## AI coding agents
+
+The package ships an agent skill, which tells a coding agent how to run a prediction and report it with the
+{doc}`caveats <caveats>`. Claude Code, Codex and Antigravity read the same `SKILL.md` format. Install it for all three:
+
+```bash
+chemperium-biodeg skill
+```
+
+| Agent | Default: for you, in every project | With `--project`: in the current folder |
+|---|---|---|
+| Claude Code | `~/.claude/skills/chemperium-biodeg/` | `.claude/skills/chemperium-biodeg/` |
+| Codex | `~/.agents/skills/chemperium-biodeg/` | `.agents/skills/chemperium-biodeg/` |
+| Antigravity | `~/.gemini/config/skills/chemperium-biodeg/` | `.agents/skills/chemperium-biodeg/` |
+
+Pass `--agent claude`, `codex` or `antigravity` to install it for one agent only. Start a new agent session
+afterwards. Run the command again after upgrading the package to update the skill.

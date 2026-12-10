@@ -93,6 +93,26 @@ safe_view(df)  # decision-ready columns with deg masked for scale A/B and explic
 For repeated calls, create a `BiodegPredictor()` once and call `.score()` (pass `desalt=True` to keep the largest
 fragment of multi-fragment salts/mixtures). The gate cut-offs and scale boundaries are configurable (`Gate`, `Scale`).
 
+### AI coding agents
+
+The package ships an agent skill: it tells a coding agent how to run a prediction and report it with the caveats
+below. Claude Code, Codex and Antigravity read the same `SKILL.md` format. After `pip install chemperium-biodeg`,
+install the skill for all three with:
+
+```bash
+chemperium-biodeg skill
+```
+
+| Agent | Default: for you, in every project | With `--project`: in the current folder |
+|---|---|---|
+| Claude Code | `~/.claude/skills/chemperium-biodeg/` | `.claude/skills/chemperium-biodeg/` |
+| Codex | `~/.agents/skills/chemperium-biodeg/` | `.agents/skills/chemperium-biodeg/` |
+| Antigravity | `~/.gemini/config/skills/chemperium-biodeg/` | `.agents/skills/chemperium-biodeg/` |
+
+Pass `--agent claude`, `codex` or `antigravity` to install it for one agent only. Then start a new agent session and
+ask, for example, "is 4-tert-butylphenol readily biodegradable?". The skill itself is
+[`src/chemperium_biodeg/data/skill/SKILL.md`](https://github.com/mrodobbe/chemperium-biodeg/blob/main/src/chemperium_biodeg/data/skill/SKILL.md).
+
 ## Output columns
 
 One row per input SMILES, in input order. Rows that cannot be scored are kept, with empty predictions.
@@ -167,7 +187,7 @@ The predictions are identical, which the test above confirms for chemperium 1.0.
 
 | Folder | Holds |
 |---|---|
-| `src/chemperium_biodeg/` | the package, with the training set (`data/training_set.csv`) and the SHA-256 of every model file (`data/models.json`) |
+| `src/chemperium_biodeg/` | the package, with the training set (`data/training_set.csv`), the SHA-256 of every model file (`data/models.json`) and the agent skill (`data/skill/SKILL.md`) |
 | `tests/` | the tests and their reference data |
 | `docs/` | the documentation (Sphinx; `pip install ".[doc]"`, then `sphinx-build -b html docs/source docs/_build/html`) |
 | `tools/` | maintainer scripts that are not installed: `build_registry.py` rebuilds the two data files from the model folders, and `describe.py` writes LLM text descriptions of molecules to a CSV column |

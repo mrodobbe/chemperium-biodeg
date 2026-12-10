@@ -40,3 +40,13 @@ The help texts below are generated from the installed version.
 :prog: chemperium-biodeg
 :args: fetch --help
 ```
+
+## skill
+
+Installs the agent skill that ships with the package, for Claude Code, Codex and Antigravity. See
+{doc}`usage`.
+
+```{cli-help} chemperium_biodeg.cli:main
+:prog: chemperium-biodeg
+:args: skill --help
+```
